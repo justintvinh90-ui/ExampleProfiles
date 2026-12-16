@@ -203,6 +203,64 @@ svg text.rs { font-size: 11px; fill: var(--muted); }
 a.lnk { text-decoration: none; display: inline-block; }
 @media print { .qcard { break-inside: avoid; } }
 button.lnk, a.lnk { font: inherit; font-size: var(--cap); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; color: var(--fg); }
+
+/* ---------- phones ---------- */
+.mobonly, .filters label.mobonly { display: none; }
+.swipe { display: none; }
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page { padding: 14px 14px 86px; }
+  .topbar { margin-bottom: 12px; flex-wrap: nowrap; }
+  .topbar .brand { font-size: 11px; letter-spacing: .08em; }
+  #printbtn { display: none; }
+  #viewseg { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; border-radius: 0; border: 0; border-top: 1px solid var(--line); background: var(--panel); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 14px rgba(0,0,0,.08); }
+  #viewseg button { flex: 1 1 0; min-width: 0; white-space: normal; border-radius: 10px; padding: 9px 2px; font-size: 12px; line-height: 1.2; }
+  #langseg button { padding: 6px 10px; font-size: 12px; }
+  h1 { font-size: 27px; } h2 { font-size: 20px; }
+  .card, .qcard { padding: 16px; }
+  .hs { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .hs .tile { padding: 11px 10px 11px 14px; }
+  .hs .tile .big { font-size: 25px; }
+  .hs .tile .lab, .hs .tile .small { font-size: 12px; }
+  .hs .tile .spark { width: 100%; height: auto; }
+  .brow { grid-template-columns: minmax(0, 42%) 1fr; }
+  .brow > span:first-child { overflow-wrap: anywhere; }
+  .swipe { display: block; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .twrap table.t td:first-child, .twrap table.t th:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; box-shadow: 1px 0 0 var(--line); }
+  .filters { gap: 10px; } .filters label { flex: 1 1 45%; } .filters .sel { width: 100%; }
+  .mobonly, .filters label.mobonly { display: flex; }
+  /* compare table becomes a list of cards */
+  .card.twrap:has(table.cmp) { padding: 0; background: none; border: 0; overflow: visible; }
+  table.cmp thead { display: none; }
+  table.cmp, table.cmp tbody { display: block; width: 100%; }
+  table.cmp tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  table.cmp tr.hl { outline: 2px solid var(--c1); }
+  table.cmp td { display: block; padding: 0; border: 0; font-size: 13px; min-width: 0; position: static !important; box-shadow: none !important; white-space: normal; overflow-wrap: anywhere; }
+  table.cmp td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  table.cmp td[data-k="name"] { grid-column: 1 / 3; font-size: 15px; }
+  table.cmp td[data-k="name"]::before, table.cmp td[data-k="band"] { display: none; }
+  table.cmp td[data-k="rating"] { grid-column: 3; text-align: right; }
+  table.cmp td[data-k="rating"]::before { text-align: right; }
+  table.cmp td:empty { display: none; }
+  table.cmp .ib .track { width: 46px !important; }
+  table.cmp td[data-k="chg"], table.cmp td[data-k="cap"], table.cmp td[data-k="econ"], table.cmp td[data-k="kg"] { display: none; }
+  table.cmp td.sortcol { display: block !important; }
+  /* quick look banner */
+  .qband { padding: 16px; gap: 12px 14px; }
+  .qlogo { width: 68px; height: 68px; } .qlogo .ini { font-size: 24px; }
+  .qbt { min-width: 0; flex: 1 1 calc(100% - 90px); }
+  .qband h1 { font-size: 24px; }
+  .qband .meta { font-size: 12px; }
+  .qband .pick { flex: 1 1 100%; }
+  .qband::after { width: 120px; right: -70px; } .qband::before { display: none; }
+  .bigletter { width: 88px; height: 88px; font-size: 52px; }
+  .ring { width: 116px; height: 116px; }
+  .facts b { font-size: 26px; }
+  .mvs { grid-template-columns: 1fr 1fr; }
+  .dband { padding: 20px 18px; } .dlogo { width: 180px; }
+  .dband .lede { font-size: 15px; }
+}
+@media (max-width: 380px) { .hs { grid-template-columns: 1fr; } table.cmp tr { grid-template-columns: 1fr 1fr; } table.cmp td[data-k="rating"] { grid-column: auto; text-align: left; } }
 @media print { .topbar, .pick, .filters, button.lnk { display: none !important; } body { background: #fff; } .card, .hs .tile { break-inside: avoid; } }
 </style>
 </head>
@@ -228,6 +286,7 @@ const DATA = {"asof":"12/11/2026","groups_staar":["All Students","African Americ
 /* ---------------- i18n ---------------- */
 const S = {
   brand: ['FWISD School Quality · Campus Profile', 'FWISD Calidad Escolar · Perfil de la escuela'],
+  sortBy: ['Sort by', 'Ordenar por'], swipe: ['Swipe sideways to see more columns →', 'Deslice hacia un lado para ver más columnas →'],
   vsFsame: ['FWISD, same tests', 'FWISD, mismas pruebas'], txSame: ['Texas, same tests', 'Texas, mismas pruebas'],
   lgElem: ['FWISD elementary schools', 'Primarias de FWISD'], lgMid: ['FWISD middle schools', 'Secundarias de FWISD'], lgHigh: ['FWISD high schools', 'Preparatorias de FWISD'],
   lgMidHigh: ['FWISD middle and high schools', 'Secundarias y preparatorias de FWISD'], lgK8: ['FWISD elementary and middle schools', 'Primarias y secundarias de FWISD'],
@@ -434,6 +493,8 @@ const state = { loc: '001', view: 'district', lvl: 'M', sort: 'name', asc: true,
 
 /* tooltip */
 const tip = document.getElementById('tip');
+document.addEventListener('touchstart', (e) => { const el = e.target.closest('[data-tip]'); if (!el) { tip.style.display = 'none'; return; } tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const r = el.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = Math.max(8, r.top - tip.offsetHeight - 8) + 'px'; }, { passive: true });
+document.addEventListener('scroll', () => { if (MOB()) tip.style.display = 'none'; }, { passive: true });
 document.addEventListener('mouseover', (e) => { const el = e.target.closest('[data-tip]'); if (!el) { tip.style.display = 'none'; return; } tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; });
 document.addEventListener('mousemove', (e) => { if (tip.style.display === 'block') { const w = tip.offsetWidth; tip.style.left = Math.min(window.innerWidth - w - 8, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; } });
 
@@ -462,9 +523,10 @@ function spark(vals, o = {}) {
   const last = xy[xy.length - 1];
   return `<svg class="spark" width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><path d="${d}" fill="none" stroke="${o.color || 'var(--c1)'}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="${o.color || 'var(--c1)'}"/></svg>`;
 }
+const MOB = () => window.innerWidth < 640;
 function lineChart(o) {
   // o: {labels, series:[{name, vals, color, dash}], fmt, yMin, yMax, h}
-  const W = o.W || 520, Hh = o.h || 200, m = { t: 14, r: 62, b: 24, l: o.l || 34 };
+  const W = o.W || (MOB() ? 340 : 520), Hh = o.h || 200, m = { t: 14, r: MOB() ? 54 : 62, b: 24, l: o.l || 34 };
   const all = o.series.flatMap((s) => s.vals.filter(ok));
   if (!all.length) return `<p class="note">${t('noData')}</p>`;
   const rawLo = Math.min(...all), rawHi = Math.max(...all);
@@ -813,6 +875,9 @@ const METRICS = {
   kg: { k: 'kgS', get: (c) => { const a = kgOf(c); return a ? a[2] : null; }, fmt: (v) => pc(v, 0) }
 };
 const econOf = (c) => (c.stu && c.stu.econ ? c.stu.econ[0] : null);
+const tagCell = (html, k, lab) => { const sc = k === state.sort ? 'sortcol ' : '';
+  html = html.startsWith('<td class="') ? html.replace('<td class="', `<td class="${sc}`) : html.replace('<td', sc ? '<td class="sortcol"' : '<td');
+  return html.replace('<td', `<td data-k="${k}" data-label="${esc(lab)}"`); };
 function compareView() {
   const rows = DATA.campuses.filter((c) => (state.band === 'All' || c.band === state.band) && (state.region === 'All' || c.region === state.region) && (!state.q || c.name.toLowerCase().includes(state.q.toLowerCase())));
   const cols = [
@@ -858,15 +923,15 @@ function compareView() {
       <div class="card"><div class="secthead"><h3>${t('scatter')}</h3><label class="pick" style="min-width:12rem"><span>${t('measure')}</span><select class="sel" id="ymet">${Object.entries(METRICS).map(([k, m]) => `<option value="${k}" ${k === state.ymet ? 'selected' : ''}>${t(m.k)}</option>`).join('')}</select></label></div><p class="sub">${t('scatterSub')}</p>${scatter(rows)}</div></div></section>
     <div class="filters"><label>${t('band')}<select class="sel" id="fband"><option value="All">${t('all')}</option>${bands.map((b) => `<option value="${esc(b)}" ${b === state.band ? 'selected' : ''}>${esc(bandName(b))}</option>`).join('')}</select></label>
       <label>${t('region')}<select class="sel" id="fregion"><option value="All">${t('all')}</option>${regions.map((r) => `<option value="${esc(r)}" ${r === state.region ? 'selected' : ''}>${esc(rg(r))}</option>`).join('')}</select></label>
-      <label>${t('search')}<input class="sel" id="fq" value="${esc(state.q)}" placeholder="${t('campus')}…"></label><span class="note">${t('campusesN', { n: rows.length })}</span></div>
+      <label>${t('search')}<input class="sel" id="fq" value="${esc(state.q)}" placeholder="${t('campus')}…"></label><label class="mobonly">${t('sortBy')}<select class="sel" id="fsort">${cols.map((x) => `<option value="${x[0]}" ${x[0] === state.sort ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label><span class="note">${t('campusesN', { n: rows.length })}</span></div>
     <div class="card twrap"><table class="t cmp"><thead><tr>${cols.map((x) => `<th data-sort="${x[0]}" class="${x[0] === state.sort ? 'sorted' + (state.asc ? ' asc' : '') : ''}">${x[1]}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map((c) => `<tr class="${c.loc === state.loc ? 'hl' : ''}">${cols.map((x) => cell(x[0], c)).join('')}</tr>`).join('')}</tbody></table></div>`;
+      <tbody>${rows.map((c) => `<tr class="${c.loc === state.loc ? 'hl' : ''}">${cols.map((x) => tagCell(cell(x[0], c), x[0], x[1])).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function scatter(rows) {
   const m = METRICS[state.ymet];
   const pts = rows.map((c) => ({ c, x: econOf(c), y: m.get(c) })).filter((p) => ok(p.x) && ok(p.y));
   if (pts.length < 3) return `<p class="note">${t('noData')}</p>`;
-  const W = 520, Hh = 260, mg = { t: 10, r: 18, b: 30, l: 38 };
+  const W = MOB() ? 340 : 520, Hh = MOB() ? 280 : 260, mg = { t: 10, r: 18, b: 30, l: 38 };
   const ys = pts.map((p) => p.y); let lo = Math.floor(Math.min(...ys) / 10) * 10, hi = Math.ceil(Math.max(...ys) / 10) * 10; if (hi === lo) hi += 10;
   const X = (v) => mg.l + v / 100 * (W - mg.l - mg.r), Y = (v) => mg.t + (1 - (v - lo) / (hi - lo)) * (Hh - mg.t - mg.b);
   const BC = { 'Elementary': 'var(--c1)', 'Middle': 'var(--c2)', 'High': 'var(--c3)', 'K-8': 'var(--c4)', 'Middle/High': 'var(--c5)', 'Specialty / Alternative': 'var(--c7)' };
@@ -1167,7 +1232,14 @@ function quickView(c) {
 }
 
 /* ---------------- render ---------------- */
+function addScrollHints() {
+  document.querySelectorAll('.twrap').forEach((w) => { const tb = w.querySelector('table'); if (!tb || tb.classList.contains('cmp') && MOB()) return;
+    if (w.scrollWidth > w.clientWidth + 4 && !(w.previousElementSibling && w.previousElementSibling.classList.contains('swipe'))) { const h = document.createElement('p'); h.className = 'swipe'; h.textContent = t('swipe'); w.parentNode.insertBefore(h, w); } });
+}
+let _mob = null;
+window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz = setTimeout(() => { if (MOB() !== _mob) render(); }, 200); });
 function render() {
+  _mob = MOB();
   document.documentElement.lang = LANG;
   const V = state.view;
   document.getElementById('brand').textContent = t(V === 'district' ? 'brandDistrict' : V === 'quick' ? 'brandQuick' : V === 'compare' ? 'brandCompare' : 'brand');
@@ -1181,6 +1253,7 @@ function render() {
   else if (V === 'quick') app.innerHTML = quickView(c) + aboutSec();
   else app.innerHTML = header(c) + health(c) + accountability(c) + studentsSec(c) + programsSec(c) + staarSec(c) + attendanceSec(c) + ccmrSec(c) + staffSec(c) + spendSec(c) + aboutSec();
   document.title = (V === 'compare' ? t('cmpTitle') : V === 'district' ? t('dTitle') : c.name) + ' · FWISD';
+  requestAnimationFrame(addScrollHints);
 }
 function setHash() { const h = (state.view === 'compare' ? 'compare' : state.view === 'district' ? 'district' : state.view === 'quick' ? 'q' + state.loc : state.loc) + (LANG === 'es' ? '-es' : ''); history.replaceState(null, '', '#' + h); }
 function readHash() {
@@ -1208,6 +1281,7 @@ document.addEventListener('change', (e) => {
   else if (id === 'lvlsel') { state.lvl = e.target.value; render(); document.getElementById('staar').scrollIntoView(); }
   else if (id === 'fband') { state.band = e.target.value; render(); }
   else if (id === 'fregion') { state.region = e.target.value; render(); }
+  else if (id === 'fsort') { state.sort = e.target.value; state.asc = state.sort === 'name' || state.sort === 'band' || state.sort === 'chronic'; render(); }
   else if (id === 'ymet') { state.ymet = e.target.value; render(); }
 });
 let qt; document.addEventListener('input', (e) => { if (e.target.id === 'fq') { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; render(); const el = document.getElementById('fq'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }, 200); } });
